@@ -101,15 +101,18 @@
   .nav-links a:hover{color:var(--gold-soft)}
   .nav-cta{display:flex;align-items:center;gap:12px}
   .nav-cta .btn{padding:11px 20px;font-size:.88rem}
-  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:10px;width:44px;height:44px;border-radius:10px}
-  .nav-toggle span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;border-radius:2px;transition:transform .25s ease,opacity .25s ease}
-  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle{display:none;position:relative;background:none;border:0;cursor:pointer;padding:10px;width:44px;height:44px;border-radius:10px}
+  .nav-toggle span{position:absolute;left:50%;top:50%;display:block;width:22px;height:2px;background:#fff;margin:0;border-radius:2px;transition:transform .25s ease,opacity .25s ease}
+  .nav-toggle span:nth-child(1){transform:translate(-50%,-50%) translateY(-7px)}
+  .nav-toggle span:nth-child(2){transform:translate(-50%,-50%)}
+  .nav-toggle span:nth-child(3){transform:translate(-50%,-50%) translateY(7px)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
   .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translate(-50%,-50%) rotate(-45deg)}
   .mobile-menu{
     display:none;position:fixed;top:72px;left:0;right:0;z-index:99;
-    background:rgba(7,11,22,.98);border-bottom:1px solid var(--line-dark);
-    padding:16px 24px 24px;
+    background:var(--navy-950);border-bottom:1px solid var(--line-dark);
+    padding:16px 24px 24px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);
   }
   .mobile-menu.open{display:block}
   .mobile-menu a{display:block;color:#dfe6f2;font-size:1.02rem;font-weight:500;padding:13px 4px;border-bottom:1px solid var(--line-dark)}
@@ -194,7 +197,7 @@
 
   /* ---------- Marquee strip ---------- */
   .strip{background:var(--navy-950);border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:20px 0;color:#8f9bb2}
-  .strip-in{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 46px;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;font-family:'Sora',sans-serif}
+  .strip-in{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;font-family:'Sora',sans-serif}
   .strip-in span{display:inline-flex;align-items:center;gap:10px}
   .strip-in span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
 
